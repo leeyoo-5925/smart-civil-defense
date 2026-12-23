@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>一键部署到 Netlify</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .container {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 48px;
+    max-width: 560px;
+    text-align: center;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+  .logo {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle {
+    color: #94a3b8;
+    font-size: 16px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+  .drop-zone {
+    border: 2px dashed #475569;
+    border-radius: 16px;
+    padding: 40px 20px;
+    margin: 24px 0;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+  }
+  .drop-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+  .drop-text {
+    color: #cbd5e1;
+    font-size: 14px;
+  }
+  .drop-text strong {
+    color: #00d4ff;
+  }
+  .file-info {
+    margin-top: 16px;
+    color: #64748b;
+    font-size: 13px;
+  }
+  .upload-btn {
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 16px;
+  }
+  .upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+  }
+  .upload-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .steps {
+    text-align: left;
+    margin-top: 32px;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 12px;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    background: #334155;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .tip {
+    margin-top: 24px;
+    padding: 16px;
+    background: rgba(234, 179, 8, 0.1);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    border-radius: 12px;
+    color: #fbbf24;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .tip strong { color: #fcd34d; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">🚀</div>
+    <h1>一键部署到 Netlify</h1>
+    <p class="subtitle">
+      将 <strong>dist</strong> 文件夹拖到下方区域，<br>
+      即可获得永久外网访问地址
+    </p>
+
+    <div class="drop-zone" id="dropZone">
+      <div class="drop-icon">📁</div>
+      <div class="drop-text">
+        拖拽 <strong>dist</strong> 文件夹到此处<br>
+        <span style="color:#64748b;font-size:12px;">或点击选择文件夹</span>
+      </div>
+      <input type="file" id="fileInput" webkitdirectory directory multiple style="display:none;">
+    </div>
+
+    <div class="file-info" id="fileInfo"></div>
+    <button class="upload-btn" id="uploadBtn" disabled>上传并部署</button>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>打开 Netlify Drop 官方页面</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>将选择的 <strong>dist</strong> 文件夹拖到页面上</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>等待几秒，获得永久外网地址</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      💡 <strong>提示：</strong>点击"上传并部署"按钮会自动打开 Netlify Drop 页面，<br>
+      您只需将 dist 文件夹拖进去即可。
+    </div>
+  </div>
+
+<script>
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileInfo = document.getElementById('fileInfo');
+  const uploadBtn = document.getElementById('uploadBtn');
+
+  let selectedFiles = [];
+
+  dropZone.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', (e) => {
+    selectedFiles = Array.from(e.target.files);
+    if (selectedFiles.length > 0) {
+      const folderName = selectedFiles[0].webkitRelativePath.split('/')[0];
+      const totalSize = selectedFiles.reduce((sum, f) => sum + f.size, 0);
+      fileInfo.textContent = `已选择: ${folderName}/ (${selectedFiles.length} 个文件, ${(totalSize/1024/1024).toFixed(1)} MB)`;
+      uploadBtn.disabled = false;
+    }
+  });
+
+  ['dragenter', 'dragover'].forEach(event => {
+    dropZone.addEventListener(event, (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+  });
+
+  ['dragleave', 'drop'].forEach(event => {
+    dropZone.addEventListener(event, (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+    });
+  });
+
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const files = Array.from(e.dataTransfer.files);
+    if (files.length > 0) {
+      selectedFiles = files;
+      const folderName = files[0].webkitRelativePath?.split('/')[0] || 'selected';
+      const totalSize = files.reduce((sum, f) => sum + f.size, 0);
+      fileInfo.textContent = `已选择: ${folderName}/ (${files.length} 个文件, ${(totalSize/1024/1024).toFixed(1)} MB)`;
+      uploadBtn.disabled = false;
+    }
+  });
+
+  uploadBtn.addEventListener('click', () => {
+    window.open('https://app.netlify.com/drop', '_blank');
+  });
+</script>
+</body>
+</html>
