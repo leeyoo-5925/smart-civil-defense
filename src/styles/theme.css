@@ -1,0 +1,129 @@
+/* ============================================================
+ * 智慧人防指挥系统 · 设计令牌 theme.css
+ * 与设计稿 :root / html.dark 1:1 对齐 + Tailwind v4 @theme 映射
+ * ============================================================ */
+@import "tailwindcss";
+
+:root {
+  /* ---------- 品牌主色（青色） ---------- */
+  --zhfr-primary-50: #e6fbff;
+  --zhfr-primary-100: #b3f4ff;
+  --zhfr-primary-200: #80edff;
+  --zhfr-primary-300: #4de5ff;
+  --zhfr-primary-400: #26deff;
+  --zhfr-primary-500: #00d4ff;
+  --zhfr-primary-600: #00a8cc;
+  --zhfr-primary-700: #007e99;
+  --zhfr-primary-800: #005466;
+  --zhfr-primary-900: #002a33;
+
+  /* ---------- 中性色（深蓝/石板蓝） ---------- */
+  --zhfr-neutral-0: #ffffff;
+  --zhfr-neutral-50: #f0f4f8;
+  --zhfr-neutral-100: #d9e2ec;
+  --zhfr-neutral-200: #bcccdc;
+  --zhfr-neutral-300: #9fb3c8;
+  --zhfr-neutral-400: #829ab1;
+  --zhfr-neutral-500: #627d98;
+  --zhfr-neutral-600: #486581;
+  --zhfr-neutral-700: #334e68;
+  --zhfr-neutral-800: #243b53;
+  --zhfr-neutral-900: #102a43;
+  --zhfr-neutral-950: #0a1628;
+
+  /* ---------- 状态色 ---------- */
+  --zhfr-state-success: #10b981;
+  --zhfr-state-warning: #f59e0b;
+  --zhfr-state-error: #ef4444;
+  --zhfr-state-info: #00a8cc;
+
+  /* ---------- 圆角 ---------- */
+  --zhfr-radius-small: 4px;
+  --zhfr-radius-medium: 8px;
+  --zhfr-radius-large: 12px;
+
+  /* ---------- 字体 ---------- */
+  --zhfr-font-title: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --zhfr-font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --zhfr-font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+
+  /* ---------- 阴影 ---------- */
+  --zhfr-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --zhfr-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --zhfr-shadow-glow: 0 0 16px rgba(0, 212, 255, 0.25);
+
+  /* ---------- 暗色语义（本工程固定深色） ---------- */
+  --zhfr-background: #0a1628;
+  --zhfr-foreground: #f0f4f8;
+  --zhfr-card: #0f1f35;
+  --zhfr-card-foreground: #f0f4f8;
+  --zhfr-popover: #132640;
+  --zhfr-popover-foreground: #f0f4f8;
+  --zhfr-primary: #00d4ff;
+  --zhfr-primary-foreground: #0a1628;
+  --zhfr-muted: #132640;
+  --zhfr-muted-foreground: #9fb3c8;
+  --zhfr-border: #1e3a5f;
+  --zhfr-input: #132640;
+  --zhfr-ring: #00d4ff;
+}
+
+html.dark,
+html {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--zhfr-font-body);
+  background-color: var(--zhfr-background);
+  color: var(--zhfr-foreground);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Tailwind v4 主题映射 ---------- */
+@theme {
+  --color-background: var(--zhfr-background);
+  --color-foreground: var(--zhfr-foreground);
+  --color-card: var(--zhfr-card);
+  --color-card-foreground: var(--zhfr-card-foreground);
+  --color-popover: var(--zhfr-popover);
+  --color-popover-foreground: var(--zhfr-popover-foreground);
+  --color-primary: var(--zhfr-primary);
+  --color-primary-foreground: var(--zhfr-primary-foreground);
+  --color-muted: var(--zhfr-muted);
+  --color-muted-foreground: var(--zhfr-muted-foreground);
+  --color-border: var(--zhfr-border);
+  --color-input: var(--zhfr-input);
+  --color-ring: var(--zhfr-ring);
+  --color-success: var(--zhfr-state-success);
+  --color-warning: var(--zhfr-state-warning);
+  --color-error: var(--zhfr-state-error);
+  --color-info: var(--zhfr-state-info);
+
+  --font-title: var(--zhfr-font-title);
+  --font-body: var(--zhfr-font-body);
+  --font-mono: var(--zhfr-font-mono);
+}
+
+/* ---------- 排版工具类（与设计稿一致） ---------- */
+.zhfr-title {
+  font-family: var(--zhfr-font-title);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.zhfr-heading {
+  font-family: var(--zhfr-font-title);
+  font-weight: 600;
+}
+.zhfr-body {
+  font-family: var(--zhfr-font-body);
+  font-weight: 400;
+}
+.zhfr-data-value {
+  font-family: var(--zhfr-font-mono);
+  font-weight: 700;
+}
